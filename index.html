@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kip & Kin · Book Direct · Arugam Bay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Jost:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bamboo: #5a6b3a;
+            --tunis: #b85c32;
+            --gold: #c8961e;
+            --bg: #1a1710;
+            --surface: #221e14;
+            --cream: #e8dfc8;
+            --white: #e2d9be;
+            --muted: #8a7e68;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Jost', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid rgba(184, 92, 50, 0.2);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .hero-meta-chip {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: rgba(200, 150, 30, 0.1);
+            color: var(--gold);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--cream);
+        }
+
+        h1 em { color: var(--tunis); font-style: italic; }
+
+        .booking-form {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .field { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--muted);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'Jost', sans-serif;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #25d366;
+            color: #060f09;
+            padding: 16px;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hero-meta-chip">Arugam Bay, Sri Lanka</div>
+        <h1>Skip the fees. <br><em>Book Direct.</em></h1>
+        
+        <div class="booking-form">
+            <div class="field">
+                <label>Your Name</label>
+                <input type="text" id="guestName" placeholder="e.g. Alex">
+            </div>
+            
+            <div class="field">
+                <label>Check-in Date</label>
+                <input type="date" id="checkIn">
+            </div>
+
+            <div class="field">
+                <label>Room Type</label>
+                <select id="roomType">
+                    <option value="Thal - Mixed 4-Bed">Thal · Mixed · 4 Beds</option>
+                    <option value="Sippi - Female 4-Bed">Sippi · Female · 4 Beds</option>
+                    <option value="Maalu - Mixed 4-Bed">Maalu · Mixed · 4 Beds</option>
+                    <option value="Rala - Mixed 8-Bed">Rala · Mixed · 8 Beds</option>
+                </select>
+            </div>
+
+            <button class="submit-btn" onclick="sendWhatsApp()">Send Booking via WhatsApp</button>
+        </div>
+
+        <div class="footer-note">Kip & Kin · 300m from Arugam Bay Strip</div>
+    </div>
+
+    <script>
+        function sendWhatsApp() {
+            const name = document.getElementById('guestName').value;
+            const date = document.getElementById('checkIn').value;
+            const room = document.getElementById('roomType').value;
+            const text = `Hi Kip & Kin! I'd like to book direct. Name: ${name}, Check-in: ${date}, Room: ${room}`;
+            const url = `https://api.whatsapp.com/send?phone=94769872222&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
